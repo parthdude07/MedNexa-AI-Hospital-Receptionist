@@ -93,30 +93,35 @@ Unlike many cloud AI services, MedNexa can run fully on local infrastructure usi
 
 ---
 
-# Edge Device Deployment (Future Vision)
+# Edge CPU Deployment Blueprint
 
-One of the long-term goals of MedNexa is to support fully offline edge-device deployment without requiring cloud hosting or expensive server infrastructure.
+One of the core technical challenges of MedNexa is running a real-time conversational voice AI entirely on a standard CPU without a dedicated GPU, while keeping latency under 1.5 to 2 seconds to ensure a seamless phone call experience. 
 
-The system will be optimized to run on compact local hardware such as:
-- Raspberry Pi
-- NVIDIA Jetson devices
-- Mini PCs
-- Local hospital servers
+To achieve this "perceived" zero latency on standard hardware (like an Intel Core i3/i5, Intel N100 mini-PC, or Raspberry Pi 5), the system ruthlessly optimizes for **low latency** and **memory bandwidth**.
 
-This will allow hospitals and clinics to deploy the AI receptionist entirely on-premise with:
-- lower operational costs
-- improved privacy
-- reduced internet dependency
-- better reliability in low-connectivity areas
+### The CPU-Optimized Tech Stack
 
-Future edge-specific optimizations may include:
-- lightweight local LLMs
-- quantized speech models
-- offline multilingual support
-- low-power inference pipelines
-- plug-and-play deployment kits
+Every component of the architecture is selected for its C/C++ optimized performance:
 
-The vision is to create a portable AI receptionist appliance that hospitals can deploy locally without needing continuous cloud hosting or expensive API services.
+*   **Speech-to-Text (STT):** `whisper.cpp` (using `tiny` or `base` models) or **Vosk** for offline, real-time telephony streaming.
+*   **AI Conversation Engine (LLM):** `llama.cpp` using highly quantized Small Language Models (SLMs) in GGUF format (Q4_K_M or Q8_0). Targets include **Llama-3.2-1B**, **Llama-3.2-3B**, or **Qwen-2.5-1.5B**.
+*   **Text-to-Speech (TTS):** **Piper TTS** for exceptionally fast inference on edge devices with human-like voice quality.
+
+### Streaming Pipeline Architecture
+
+To eliminate unacceptable delays waiting for the LLM to finish generation, MedNexa employs a **Streaming Pipeline**:
+
+1.  **Voice Activity Detection (VAD):** **Silero VAD** instantly detects when the patient stops speaking to cut the audio feed and send it to STT.
+2.  **Sentence-Level Chunking (LLM to TTS):** The LLM streams its output. As soon as a chunk with punctuation is generated, it is instantly sent to Piper TTS to start speaking while the next chunk generates in the background.
+3.  **Filler Words (The Receptionist Hack):** For operations requiring backend processing (e.g., checking database for doctor availability), the system instantly plays pre-recorded audio ("Let me check that for you..." or keyboard typing sounds) to buy 2-3 seconds of processing time.
+
+### Minimum Hardware Baseline
+
+For small/medium clinics deploying MedNexa as an "Edge Node":
+
+*   **Processor:** Intel N100 or any modern 4-core CPU (Intel i3/Ryzen 3).
+*   **RAM:** 8GB to 16GB of fast RAM (DDR4/DDR5 in dual-channel configuration) to maximize memory bandwidth for LLM generation.
+*   **Storage:** NVMe SSD for fast model loading.
 
 ---
 

@@ -1,0 +1,47 @@
+{
+  "hospital_name": "MedNexa City Hospital",
+  "address": "123 Health Ave, Metropolis, NY 10001",
+  "contact_number": "+1-800-MED-NEXA",
+  "working_hours": "Monday to Sunday, 24/7 for emergencies. Regular OPD: 8:00 AM to 8:00 PM.",
+  "departments": [
+    {
+      "name": "Cardiology",
+      "doctors": [
+        {
+          "name": "Dr. Sarah Jenkins",
+          "specialty": "Senior Cardiologist",
+          "available_days": "Monday, Wednesday, Friday",
+          "available_times": "10:00 AM to 4:00 PM"
+        },
+        {
+          "name": "Dr. Mark Thompson",
+          "specialty": "Interventional Cardiologist",
+          "available_days": "Tuesday, Thursday",
+          "available_times": "9:00 AM to 2:00 PM"
+        }
+      ]
+    },
+    {
+      "name": "Pediatrics",
+      "doctors": [
+        {
+          "name": "Dr. Emily Chen",
+          "specialty": "Pediatrician",
+          "available_days": "Monday to Friday",
+          "available_times": "9:00 AM to 5:00 PM"
+        }
+      ]
+    },
+    {
+      "name": "General Medicine",
+      "doctors": [
+        {
+          "name": "Dr. Robert Smith",
+          "specialty": "General Physician",
+          "available_days": "Everyday",
+          "available_times": "8:00 AM to 6:00 PM"
+        }
+      ]
+    }
+  ]
+}
