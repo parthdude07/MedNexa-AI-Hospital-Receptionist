@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+llama-cpp-python>=0.2.70
+huggingface-hub>=0.23.0
+faster-whisper>=1.0.0
+torch>=2.0.0
+torchaudio>=2.0.0
+sounddevice>=0.4.6
+numpy<2.0.0
+piper-tts>=1.2.0
+openai>=1.0.0
